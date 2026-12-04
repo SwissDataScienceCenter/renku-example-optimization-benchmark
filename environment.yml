@@ -1,0 +1,19 @@
+# Conda environment for the optimisation benchmark (conda-forge only).
+# RenkuLab builds the session image from this file (Python buildpack).
+#   Local use:  conda env create -f environment.yml && conda activate optimization-benchmark
+name: optimization-benchmark
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # Modelling layer: reads the MPS data and states the MILP formulation
+  - pyomo=6.11.0
+  # Open-source MILP solvers reachable from Pyomo
+  - highspy=1.16.0        # HiGHS, in-process via Pyomo's appsi_highs (MIT)
+  - scip=10.1.0           # SCIP, as the `scip` executable (Apache-2.0)
+  - coin-or-cbc=2.10.13   # CBC, as the `cbc` executable (EPL-2.0)
+  # Needed by Pyomo's HiGHS interface and for analysing results
+  - numpy
+  - pandas
+  - ipykernel
